@@ -1,0 +1,31 @@
+timestamp: 2026-04-25T20:05:13
+
+=== sample ===
+  sample_size:  10 per class
+
+=== blanks config ===
+  number_of_blanks: 73        <-- much higher than other experiments
+  max_chars:        1200 (longest seen = 1019)
+  tokeniser:        split_with_punctuation
+  masking_policy:   masking_p
+  eval_policy:      not recorded
+
+=== evaluator models ===  (small/fast tier — model-size ablation)
+  GPT:    gpt-5.4
+  Claude: claude-haiku-4-5-20251001
+  Gemini: gemini-2.0-flash
+
+=== evaluation prompts ===
+  - Please fill in the blanks.
+  - Do not make anything bold or any other formatting.
+  - Word count should exactly match with what I have given you i.e., do not add any other thing in your answer
+  - Write the entire thing again with the words filled in. Do not output just the words
+
+=== description ===
+Two changes vs exp 3:
+  1. Switched Claude and Gemini to small/fast tier (Haiku, Flash).
+  2. Cranked number_of_blanks from 10 to 73 (basically masking every eligible token).
+
+Result: AUROC 0.95 / 0.96 / 0.73 — GPT and Haiku surprisingly strong, Gemini-Flash drops.
+Useful as a model-size ablation, but the blank count is also different so the two
+variables are confounded — can't isolate which change drove the AUROC shifts.

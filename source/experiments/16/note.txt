@@ -1,0 +1,22 @@
+timestamp: 2026-05-05T21:01:05
+
+=== sample ===
+  sample_size:  3 per class
+
+=== blanks config ===
+  number_of_blanks: 6
+  max_chars:        ?
+  tokeniser:        split_with_punctuation
+  masking_policy:   masking_p_high_entropy
+  eval_policy:      evaluation_p_2
+
+=== evaluator models ===
+  GPT: gpt-5.5
+  Claude: claude-haiku-4-5-20251001
+  Gemini: gemini-2.5-flash
+
+=== evaluation prompts ===
+  - Please fill in the blanks.
+  - Do not make anything bold or any other formatting.
+  - Word count should exactly match with what I have given you i.e., do not add any other thing in your answer
+  - Write the entire thing again with the words filled in. Do not output just the words

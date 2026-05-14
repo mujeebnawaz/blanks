@@ -1,0 +1,27 @@
+timestamp: 2026-04-11T14:59:18
+
+=== sample ===
+  sample_size:  10 per class
+
+=== blanks config ===
+  number_of_blanks: 10
+  max_chars:        1200 (longest seen = 1019)
+  tokeniser:        split_with_punctuation
+  masking_policy:   masking_p
+  eval_policy:      not recorded
+
+=== evaluator models ===
+  GPT:    gpt-5.4
+  Claude: claude-sonnet-4-5
+  Gemini: gemini-2.5-pro
+
+=== evaluation prompts ===
+  - Please fill in the blanks.
+  - Do not make anything bold or any other formatting.
+  - Word count should exactly match with what I have given you i.e., do not add any other thing in your answer
+  - Write the entire thing again with the words filled in. Do not output just the words
+
+=== description ===
+Re-run of exp 2 with sample size bumped to 10. Same evaluators, same datasets.
+Result: AUROC 0.86 / 0.86 / 0.84 — all three evaluators agree, signal is real.
+This is a clean main-result run.

@@ -1,0 +1,28 @@
+timestamp: 2026-04-11T14:36:26
+
+=== sample ===
+  sample_size:  5 per class   <-- small sample, treat results cautiously
+
+=== blanks config ===
+  number_of_blanks: 10
+  max_chars:        1200 (longest seen = 1019)
+  tokeniser:        split_with_punctuation
+  masking_policy:   masking_p
+  eval_policy:      not recorded
+
+=== evaluator models ===
+  GPT:    gpt-5.4
+  Claude: claude-sonnet-4-5
+  Gemini: gemini-2.5-pro
+
+=== evaluation prompts ===
+  - Please fill in the blanks.
+  - Do not make anything bold or any other formatting.
+  - Word count should exactly match with what I have given you i.e., do not add any other thing in your answer
+  - Write the entire thing again with the words filled in. Do not output just the words
+
+=== description ===
+Quick second run, same evaluator config as exp 1 but switched AI source to gpt_5.json
+and sampled only 5 per class. Sample too small to draw conclusions —
+AUROCs (GPT 0.76, Claude 0.76, Gemini 0.52) have SEs ~0.15+.
+Recommendation: drop from main results.

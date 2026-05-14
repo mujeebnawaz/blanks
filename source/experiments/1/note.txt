@@ -1,0 +1,27 @@
+timestamp: 2026-04-11T12:07:15
+
+=== sample ===
+  sample_size:  10 per class
+
+=== blanks config ===
+  number_of_blanks: 10
+  max_chars:        1200 (texts capped before tokenisation; longest seen = 1019)
+  tokeniser:        split_with_punctuation  (inferred from main.py default)
+  masking_policy:   masking_p               (inferred from main.py default)
+  eval_policy:      not recorded — see code at run-time
+
+=== evaluator models ===
+  GPT:    gpt-5.4
+  Claude: claude-sonnet-4-5
+  Gemini: gemini-2.5-pro
+
+=== evaluation prompts ===
+  - Please fill in the blanks.
+  - Do not make anything bold or any other formatting.
+  - Word count should exactly match with what I have given you i.e., do not add any other thing in your answer
+  - Write the entire thing again with the words filled in. Do not output just the words
+
+=== description ===
+First baseline run on Claude-generated AI text vs Guardian human text.
+Mostly-flagship evaluators (Sonnet, GPT-5.4, Gemini 2.5 Pro).
+Result: AUROC 0.82 / 0.87 / 0.94 (GPT / Claude / Gemini).
